@@ -549,6 +549,25 @@ struct Args {
     version: bool,
 }
 
+fn parse_args(args: &[String]) -> Args {
+    let strs: Vec<&str> = args.iter().map(String::as_str).collect();
+    <Args as argh::FromArgs>::from_args(&strs[..1], &strs[1..]).unwrap_or_else(|early_exit| {
+        std::process::exit(match early_exit.status {
+            Ok(()) => {
+                println!("{}", early_exit.output);
+                0
+            }
+            Err(()) => {
+                eprintln!(
+                    "{}\nRun {} --help for more information.",
+                    early_exit.output, strs[0]
+                );
+                1
+            }
+        })
+    })
+}
+
 async fn handle_ipc_all_devices_request(
     ctx: &std::sync::Arc<std::sync::Mutex<ServiceContext>>,
 ) -> Result<serde_json::Value, Error> {
@@ -1005,13 +1024,8 @@ async fn prepare_workdir(args: &Args) -> Result<(), Error> {
     Ok(())
 }
 
-/// main entry point to lemonbeatd
-///
-/// This is the simplest way to extract the functionality into a crate.
-/// As soon as somebody actually wants to use it, the API will definitely have
-/// to improve.
-pub async fn run() -> Result<(), Error> {
-    let args: Args = argh::from_env();
+async fn run_lemonbeatd(args: &[String]) -> Result<(), Error> {
+    let args = parse_args(args);
     tracing::info!("Args: {:?}", args);
 
     if args.version {
@@ -1144,9 +1158,40 @@ pub async fn run() -> Result<(), Error> {
     }
 }
 
+/// main entry point to lemonbeatd
+///
+/// Sets up tracing and the config, then runs the service.
+/// Errors are returned to the caller, which decides how to exit.
+pub async fn run(args: &[String]) -> Result<(), Error> {
+    #[cfg(not(feature = "tokio_tracing"))]
+    gardenalog::init_tracing();
+
+    let mut config = Config::load("config.yml").await?;
+    if config.is_none() {
+        config = Config::load("/etc/lemonbeatd.yml").await?;
+    }
+
+    if let Some(config) = config {
+        set_config(config);
+    }
+
+    let res = crate::run_lemonbeatd(args).await;
+    if let Err(e) = &res {
+        tracing::error!("{:?}", e);
+    }
+    res
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn parse_args_reads_version_switch() {
+        let args = parse_args(&["lemonbeatd".to_string(), "--version".to_string()]);
+
+        assert!(args.version);
+    }
 
     #[test_log::test(tokio::test)]
     async fn load_devices() {
