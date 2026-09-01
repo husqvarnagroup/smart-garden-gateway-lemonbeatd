@@ -39,26 +39,27 @@ tokio_tracing = ["tokio/tracing"]
 aes = "0.7" # upgrade non-trivial, ecb block mode no longer supported
 anyhow = "1.0"
 approx = "0.5"
-argh = "0.1"
+argh = { version = "0.1", default-features = false, features = ["help"] }
 async-io = "2.4.0"
 async-trait = "0.1"
 bitflags = "2.7.0"
 block-modes = "0.8" # upgrade non-trivial, ecb block mode no longer supported
 byteorder = "1.4"
 bytes = "1.0"
-chrono = "= 0.4.19"# https://jira-husqvarna.riada.se/browse/SG-19164
+# https://jira-husqvarna.riada.se/browse/SG-19164
+chrono = { version = "= 0.4.19", default-features = false, features = ["clock", "std"] }
 crc = "3.0.0"
 dbus = "0.9"
 dbus-tokio = "0.7"
-derive_more = { version = "1.0.0", features = ["debug"] }
-futures = "0.3"
+derive_more = { version = "1.0.0", default-features = false, features = ["debug"] }
+futures = { version = "0.3", default-features = false, features = ["std"] }
 futures-core = "0.3"
 futures-sink = "0.3"
 futures-util = { version = "0.3", features = ["sink"] }
 gardenalog = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
 hex = { version = "0.4", features = ["serde"] }
 humantime-serde = "1.1"
-itertools = "0.14.0"
+itertools = { version = "0.14.0", default-features = false, features = ["use_alloc"] }
 lazy_static = "1.4"
 libc = "0.2"
 log = "=0.4.21"
@@ -72,9 +73,9 @@ num-derive = "0.4"
 num-traits = "0.2"
 quick-xml = "0.23"
 rand = "0.8"
-regex = "1.7.3"
+regex = { version = "1.7.3", default-features = false, features = ["std", "perf", "unicode-perl"] }
 rpc-mpsc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-rsa = "0.9.7"
+rsa = { version = "0.9.7", default-features = false, features = ["std", "u64_digit"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 serde_yaml = "0.9"
@@ -99,6 +100,10 @@ test-log = { version = "0.2", features = ["trace"] }
 [build-dependencies]
 anyhow = "1.0"
 hex = "0.4"
+
+[package.metadata.cargo-machete]
+# False positives: only used via macros (serde `with = ...`, tokio-task-rpc expansion)
+ignored = ["humantime-serde", "rpc-mpsc"]
 
 [profile.release]
 lto = true

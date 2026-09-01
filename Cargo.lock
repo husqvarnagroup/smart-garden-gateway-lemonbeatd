@@ -131,9 +131,6 @@ name = "argh_shared"
 version = "0.1.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a464143cc82dedcdc3928737445362466b7674b5db4e2eb8e869846d6d84f4f6"
-dependencies = [
- "serde",
-]
 
 [[package]]
 name = "async-io"
@@ -282,7 +279,6 @@ dependencies = [
  "libc",
  "num-integer",
  "num-traits",
- "time",
  "winapi",
 ]
 
@@ -405,7 +401,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f55bf8e7b65898637379c1b74eb1551107c8294ed26d855ceb9fd1a09cfc9bc0"
 dependencies = [
  "const-oid",
- "pem-rfc7468",
  "zeroize",
 ]
 
@@ -519,7 +514,6 @@ checksum = "65bc07b1a8bc7c85c5f2e110c476c7389b4554ba72af57d8445ea63a576b0876"
 dependencies = [
  "futures-channel",
  "futures-core",
- "futures-executor",
  "futures-io",
  "futures-sink",
  "futures-task",
@@ -541,17 +535,6 @@ name = "futures-core"
 version = "0.3.31"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "05f29059c0c2090612e8d742178b0580d2dc940c837851ad723096f87af6663e"
-
-[[package]]
-name = "futures-executor"
-version = "0.3.31"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e28d1d997f585e54aebc3f97d39e72338912123a67330d723fdbb564d646c9f"
-dependencies = [
- "futures-core",
- "futures-task",
- "futures-util",
-]
 
 [[package]]
 name = "futures-io"
@@ -619,7 +602,7 @@ dependencies = [
 [[package]]
 name = "gardenalog"
 version = "0.1.1"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "libc",
  "tracing",
@@ -644,7 +627,7 @@ checksum = "c4567c8db10ae91089c99af84c68c38da3ec2f087c3f82960bcdbf3656b6f4d7"
 dependencies = [
  "cfg-if",
  "libc",
- "wasi 0.11.0+wasi-snapshot-preview1",
+ "wasi",
 ]
 
 [[package]]
@@ -682,9 +665,9 @@ dependencies = [
 
 [[package]]
 name = "humantime"
-version = "2.1.0"
+version = "2.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
 
 [[package]]
 name = "humantime-serde"
@@ -845,7 +828,7 @@ checksum = "90ed8c1e510134f979dbc4f070f87d4313098b704861a105fe34231c70a3901c"
 [[package]]
 name = "lsdl"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "anyhow",
  "hex",
@@ -861,7 +844,7 @@ dependencies = [
 [[package]]
 name = "lsdl-sys"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "cmake",
 ]
@@ -869,7 +852,7 @@ dependencies = [
 [[package]]
 name = "lwm2m"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -897,7 +880,7 @@ dependencies = [
 [[package]]
 name = "lwm2m-objgen"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "anyhow",
  "convert_case",
@@ -912,7 +895,7 @@ dependencies = [
 [[package]]
 name = "lwm2m-types"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 
 [[package]]
 name = "macaddr"
@@ -960,7 +943,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2886843bf800fba2e3377cff24abf6379b4c4d5c6681eaf9ea5b0d15090450bd"
 dependencies = [
  "libc",
- "wasi 0.11.0+wasi-snapshot-preview1",
+ "wasi",
  "windows-sys 0.52.0",
 ]
 
@@ -1101,15 +1084,6 @@ dependencies = [
  "redox_syscall",
  "smallvec",
  "windows-targets",
-]
-
-[[package]]
-name = "pem-rfc7468"
-version = "0.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "88b39c9bfcfc231068454382784bb460aae594343fb030d46e9f50a645418412"
-dependencies = [
- "base64ct",
 ]
 
 [[package]]
@@ -1311,7 +1285,7 @@ checksum = "ba39f3699c378cd8970968dcbff9c43159ea4cfbd88d43c00b22f2ef10a435d2"
 [[package]]
 name = "rpc-mpsc"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "futures-util",
  "thiserror",
@@ -1467,7 +1441,7 @@ dependencies = [
 [[package]]
 name = "sg-ipc"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "anyhow",
  "log",
@@ -1606,7 +1580,7 @@ dependencies = [
 [[package]]
 name = "systemd-async"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "log",
  "tokio",
@@ -1679,17 +1653,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "time"
-version = "0.1.45"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b797afad3f312d1c66a56d11d0316f916356d11bd158fbc6ca6389ff6bf805a"
-dependencies = [
- "libc",
- "wasi 0.10.0+wasi-snapshot-preview1",
- "winapi",
-]
-
-[[package]]
 name = "tokio"
 version = "1.43.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1722,7 +1685,7 @@ dependencies = [
 [[package]]
 name = "tokio-task-rpc"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "convert_case",
  "proc-macro-error2",
@@ -1734,7 +1697,7 @@ dependencies = [
 [[package]]
 name = "tokio-task-rpc-util"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "thiserror",
 ]
@@ -1755,7 +1718,7 @@ dependencies = [
 [[package]]
 name = "tokioutil"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "tokio",
 ]
@@ -1893,12 +1856,6 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "wasi"
-version = "0.10.0+wasi-snapshot-preview1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1a143597ca7c7793eff794def352d41792a93c481eb1042423ff7ff72ba2c31f"
-
-[[package]]
-name = "wasi"
 version = "0.11.0+wasi-snapshot-preview1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9c8d87e72b64a3b4db28d11ce29237c246188f4f51057d65a7eab63b7987e423"
@@ -2019,7 +1976,7 @@ dependencies = [
 [[package]]
 name = "xsd2rust"
 version = "0.1.0"
-source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#15298a2b49cc1f905d064ea931255026984407c5"
+source = "git+https://github.com/husqvarnagroup/smart-garden-gateway-crates.git#e588c0be5cb4ad02a5068919b816bdd12aaecec5"
 dependencies = [
  "proc-macro2",
  "quick-xml",
