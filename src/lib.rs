@@ -1010,7 +1010,7 @@ async fn prepare_workdir(args: &Args) -> Result<(), Error> {
 /// This is the simplest way to extract the functionality into a crate.
 /// As soon as somebody actually wants to use it, the API will definitely have
 /// to improve.
-pub async fn run() -> Result<(), Error> {
+async fn run_lemonbeatd() -> Result<(), Error> {
     let args: Args = argh::from_env();
     tracing::info!("Args: {:?}", args);
 
@@ -1142,6 +1142,28 @@ pub async fn run() -> Result<(), Error> {
         tokio::time::sleep(CLEANUP_TASK_SLEEP_DURATION).await;
         context.lock().unwrap().delete_inactive_devices();
     }
+}
+
+pub async fn run() -> Result<(), crate::Error> {
+    #[cfg(not(feature = "tokio_tracing"))]
+    gardenalog::init_tracing();
+
+    let mut config = crate::Config::load("config.yml").await?;
+    if config.is_none() {
+        config = crate::Config::load("/etc/lemonbeatd.yml").await?;
+    }
+
+    if let Some(config) = config {
+        crate::set_config(config);
+    }
+
+    let res = crate::run_lemonbeatd().await;
+    if let Err(e) = &res {
+        tracing::error!("{:?}", e);
+        std::process::exit(1);
+    }
+
+    Ok(())
 }
 
 #[cfg(test)]
