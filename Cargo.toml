@@ -9,7 +9,7 @@ authors = ["Michael Zimmermann <michael.zimmermann@grandcentrix.net>"]
 edition = "2021"
 repository = "https://github.com/husqvarnagroup/smart-garden-gateway-lemonbeatd/"
 license = "GPL-3.0-or-later"
-rust-version = "1.75.0"
+rust-version = "1.94.1"
 
 [lib]
 name = "lemonbeatd"
