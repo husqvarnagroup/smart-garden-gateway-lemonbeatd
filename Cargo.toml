@@ -56,16 +56,16 @@ futures = { version = "0.3.34", default-features = false, features = ["std"] }
 futures-core = "0.3.34"
 futures-sink = "0.3.34"
 futures-util = { version = "0.3.34", features = ["sink"] }
-gardenalog = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
+gardenalog = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
 hex = { version = "0.4.3", features = ["serde"] }
 humantime-serde = "1.1.1"
 itertools = { version = "0.16.0", default-features = false, features = ["use_alloc"] }
 lazy_static = "1.5.1"
 libc = "0.2.192"
 log = "=0.4.21"
-lsdl = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-lwm2m = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-lwm2m-types = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
+lsdl = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
+lwm2m = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
+lwm2m-types = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
 macaddr = "1.0.1"
 nix = { git = "https://github.com/husqvarnagroup/nix.git", branch = "gardena/master" }
 num-bigint = "0.5.1"
@@ -74,21 +74,21 @@ num-traits = "0.2.19"
 quick-xml = "0.23"
 rand = "0.8"
 regex = { version = "1.13.2", default-features = false, features = ["std", "perf", "unicode-perl"] }
-rpc-mpsc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
+rpc-mpsc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
 rsa = { version = "0.9.7", default-features = false, features = ["std", "u64_digit"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 serde_yaml = "0.9.34"
-sg-ipc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
+sg-ipc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
 sha2 = "0.11.3"
 single-trait-impl = "0.2.0"
-systemd-async = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
+systemd-async = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
 thiserror = "2.0.27"
 tokio = { version = "1.55.1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "time"] }
-tokio-task-rpc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-tokio-task-rpc-util = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
+tokio-task-rpc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
+tokio-task-rpc-util = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
 tokio-util = { version = "0.7.20", features = ["codec", "net"] }
-tokioutil = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
+tokioutil = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1" }
 tracing = "0.1.45"
 version-compare = "0.2.2"
 
