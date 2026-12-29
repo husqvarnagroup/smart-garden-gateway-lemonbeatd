@@ -37,65 +37,65 @@ tokio_tracing = ["tokio/tracing"]
 
 [dependencies]
 aes = "0.7" # upgrade non-trivial, ecb block mode no longer supported
-anyhow = "1.0"
-approx = "0.5"
-argh = { version = "0.1", default-features = false, features = ["help"] }
-async-io = "2.4.0"
-async-trait = "0.1"
-bitflags = "2.7.0"
+anyhow = "1.0.105"
+approx = "0.7.2"
+argh = { version = "0.1.19", default-features = false, features = ["help"] }
+async-io = "2.7.0"
+async-trait = "0.1.95"
+bitflags = "2.13.3"
 block-modes = "0.8" # upgrade non-trivial, ecb block mode no longer supported
-byteorder = "1.4"
-bytes = "1.0"
+byteorder = "1.5.1"
+bytes = "1.12.2"
 # https://jira-husqvarna.riada.se/browse/SG-19164
 chrono = { version = "= 0.4.19", default-features = false, features = ["clock", "std"] }
-crc = "3.0.0"
-dbus = "0.9"
-dbus-tokio = "0.7"
-derive_more = { version = "1.0.0", default-features = false, features = ["debug"] }
-futures = { version = "0.3", default-features = false, features = ["std"] }
-futures-core = "0.3"
-futures-sink = "0.3"
-futures-util = { version = "0.3", features = ["sink"] }
+crc = "3.4.0"
+dbus = "0.9.12"
+dbus-tokio = "0.7.6"
+derive_more = { version = "2.1.1", default-features = false, features = ["debug"] }
+futures = { version = "0.3.34", default-features = false, features = ["std"] }
+futures-core = "0.3.34"
+futures-sink = "0.3.34"
+futures-util = { version = "0.3.34", features = ["sink"] }
 gardenalog = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-hex = { version = "0.4", features = ["serde"] }
-humantime-serde = "1.1"
-itertools = { version = "0.14.0", default-features = false, features = ["use_alloc"] }
-lazy_static = "1.4"
-libc = "0.2"
+hex = { version = "0.4.3", features = ["serde"] }
+humantime-serde = "1.1.1"
+itertools = { version = "0.16.0", default-features = false, features = ["use_alloc"] }
+lazy_static = "1.5.1"
+libc = "0.2.192"
 log = "=0.4.21"
 lsdl = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
 lwm2m = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
 lwm2m-types = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-macaddr = "1.0"
+macaddr = "1.0.1"
 nix = { git = "https://github.com/husqvarnagroup/nix.git", branch = "gardena/master" }
-num-bigint = "0.4"
-num-derive = "0.4"
-num-traits = "0.2"
+num-bigint = "0.5.1"
+num-derive = "0.5.1"
+num-traits = "0.2.19"
 quick-xml = "0.23"
 rand = "0.8"
-regex = { version = "1.7.3", default-features = false, features = ["std", "perf", "unicode-perl"] }
+regex = { version = "1.13.2", default-features = false, features = ["std", "perf", "unicode-perl"] }
 rpc-mpsc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
 rsa = { version = "0.9.7", default-features = false, features = ["std", "u64_digit"] }
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-serde_yaml = "0.9"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+serde_yaml = "0.9.34"
 sg-ipc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-sha2 = "0.10"
+sha2 = "0.11.3"
 single-trait-impl = "0.2.0"
 systemd-async = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-thiserror = "2.0"
-tokio = { version = "1.43.0", features = ["fs", "io-util", "macros", "net", "parking_lot", "process", "rt-multi-thread", "time"] }
+thiserror = "2.0.27"
+tokio = { version = "1.55.1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "time"] }
 tokio-task-rpc = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
 tokio-task-rpc-util = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-tokio-util = { version = "0.7", features = ["codec", "net"] }
+tokio-util = { version = "0.7.20", features = ["codec", "net"] }
 tokioutil = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git" }
-tracing = "0.1"
-version-compare = "0.2.0"
+tracing = "0.1.45"
+version-compare = "0.2.2"
 
 [dev-dependencies]
-rstest = "0.24.0"
-tempfile = "3.2"
-test-log = { version = "0.2", features = ["trace"] }
+rstest = "0.29.1"
+tempfile = "3.27.0"
+test-log = { version = "0.2.21", features = ["trace"] }
 
 [build-dependencies]
 anyhow = "1.0"
